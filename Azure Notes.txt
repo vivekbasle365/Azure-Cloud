@@ -1,0 +1,202 @@
+week 1
+Lab 1:
+Create RG +
+tags; assign
+Reader on
+scope; CLI
+basics
+
+Ans:create resource group in any key value format and assign tags 
+command to create resouve=az group create --name yc-18431 --location eastus --tags Environment=Dev Department=IT Owner=vivek.basle@rsystems.com
+
+2.to assign roles we do not have persmission to assign roles by my subscriotion id related to these account
+
+Week 1 complete
+ ===========================================================================================================================================================================
+Week 2
+Task Lab 2: Build VNet with web & data ;attach NSG;validate rules
+Virtual newtwork Name
+Virtual network=yc18431-vnet-eus-01
+
+
+this for NSG for Data
+Subscription
+Microsoft Azure Sponsorship
+Resource group
+yc-18431
+Region
+East US
+name
+yc18431-nsg-data-eus-01
+
+ I have create 1 Virtual newtwork and inside that we have 2 subnet one is for data and another is for Web and apply security group 1 is associated with web and another is associated with data according to both subnet
+
+ANS: ✅ Done so far:
+
+Created 1 Virtual Machine(vm yc-18431)
+Created 1 Virtual Network (yc18431-vnet-eus-01).
+
+Created 2 subnets inside it:
+
+yc18431-subnet-web-eus-01
+
+yc18431-subnet-data-eus-01
+
+Created 2 NSGs:
+
+yc18431-nsg-web-eus-01 (attached to Web subnet)
+
+yc18431-nsg-data-eus-01 (attached to Data subnet)
+
+
+ ======================================================================================================================================================================================
+
+🧪 Lab 4: Storage Account + Blob Container + SAS + Upload/Download + (Optional Website)
+🔹 Step 1 — Create Storage Account
+
+Resource Group: yc-18431
+
+Name: yc18431stor01
+
+Region: East US
+
+🔹 Step 2 — Create Blob Container
+
+Name: yc18431-data (or yc18431-web)
+
+Access level: Private (default)
+
+🔹 Step 3 — Upload a File
+
+Go to container → Upload → choose a .pdf, .txt, or index.html.
+
+🔹 Step 4 — Generate SAS
+
+Select file → Generate SAS → Read permission → expiry time.
+
+Copy SAS URL → open in browser (tests download).
+
+🔹 Step 5 — (Optional) Static Website
+
+In storage account → Static website → Enable.
+
+Upload index.html to web container.
+
+Test using Primary endpoint URL.
+📘 Azure Storage – Notes
+🔹 What is Azure Storage?
+
+Azure Storage is Microsoft’s cloud storage solution that provides highly available, secure, scalable, and durable storage for different kinds of data.
+It is accessible via REST APIs, Azure Portal, CLI, SDKs, and supports integration with many Azure services.
+
+🔹 How Does It Work?
+
+A Storage Account is the top-level namespace (like your cloud hard drive).
+
+Inside it, you can create services:
+
+Blob storage → stores unstructured data like documents, images, videos.
+
+File storage → SMB shares, replacement for on-prem file servers.
+
+Queue storage → messaging between apps.
+
+Table storage → NoSQL key-value database.
+
+Each object in storage is accessible by a unique URL:
+
+https://<storageaccount>.blob.core.windows.net/<container>/<file>
+
+
+Access is controlled by:
+
+Access keys (account-level, full control)
+
+SAS tokens (time-limited, permission-based access)
+
+Azure RBAC (role-based access control)
+
+🔹 Types of Azure Storage
+
+Blob Storage
+
+Stores large unstructured data.
+
+Types of blobs:
+
+Block blobs (files, docs, media)
+
+Append blobs (logs)
+
+Page blobs (VM disks).
+
+File Storage
+
+Fully managed file shares in the cloud.
+
+Supports SMB protocol → can be mounted like a drive.
+
+Queue Storage
+
+Message queueing for decoupling apps.
+
+Used for async communication.
+
+Table Storage
+
+NoSQL key-value store.
+
+For fast, structured, but non-relational data.
+
+🔹 Storage Account Tiers
+
+Hot → frequent access, higher cost.
+
+Cool → infrequent access, cheaper storage.
+
+Archive → rarely used data, very cheap but slower to retrieve.
+
+ ======================================================================================================================================================================================
+
+
+
+
+
+
+command to connect vm= ssh -i "C:\Users\vivek\Downloads\employee-vm_key_1007.pem" azureuser@20.49.48.53
+
+
+
+
+
+sudo systemctl restart nginx
+sudo systemctl restart mysql
+
+sudo systemctl status nginx
+cd ~/services
+nohup java -jar eurekaserver-0.0.1-SNAPSHOT.jar > eurekaserver.log 2>&1 &
+nohup java -jar apigateway-0.0.1-SNAPSHOT.jar > apigateway.log 2>&1 &
+nohup java -jar attendance-service-0.0.1-SNAPSHOT.jar > attendance-service.log 2>&1 &
+nohup java -jar leave-service-0.0.1-SNAPSHOT.jar > leave-service.log 2>&1 &
+nohup java -jar salary-service-0.0.1-SNAPSHOT.jar > salary-service.log 2>&1 &
+nohup java -jar user-service-0.0.1-SNAPSHOT.jar > user-service.log 2>&1 &
+
+
+
+stop all services 
+sudo systemctl stop mysql nginx && pkill -f '.jar' && pkill -f node
+scp -i "C:\Users\vivek\Downloads\employee-vm_key_1007.pem" `
+"C:\Users\vivek\Documents\EmployeeManagementPoc\services\apigateway-0.0.1-SNAPSHOT.jar" `
+"C:\Users\vivek\Documents\EmployeeManagementPoc\services\attendance-service-0.0.1-SNAPSHOT.jar" `
+"C:\Users\vivek\Documents\EmployeeManagementPoc\services\eurekaserver-0.0.1-SNAPSHOT.jar" `
+"C:\Users\vivek\Documents\EmployeeManagementPoc\services\leave-service-0.0.1-SNAPSHOT.jar" `
+"C:\Users\vivek\Documents\EmployeeManagementPoc\services\salary-service-0.0.1-SNAPSHOT.jar" `
+"C:\Users\vivek\Documents\EmployeeManagementPoc\services\user-service-0.0.1-SNAPSHOT.jar" `
+azureuser@20.49.48.53:/home/azureuser/services/
+
+upload alls services by local
+
+
+
+
+
